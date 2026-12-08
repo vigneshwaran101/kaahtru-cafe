@@ -17,7 +17,6 @@ const ext = (href, inner, cls = '', attrs = '') =>
 
 const icon = {
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>',
-  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" class="solid"/></svg>',
   insta: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="solid"/></svg>',
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -171,11 +170,6 @@ function hero(c) {
         <span aria-hidden="true">${lines}</span>
       </h1>
     </div>
-    <a class="hero-badge" href="#about" aria-label="Scroll down">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/></defs>
-        <text><textPath href="#ring" textLength="292" lengthAdjust="spacing">${esc(`Scroll down • ${c.tagline.replace(',', ' •').replace('.', '')} • `.toUpperCase())}</textPath></text></svg>
-      <span class="hero-badge-in">${icon.down}</span>
-    </a>
     <p class="hero-text">${esc(c.hero.text)}</p>
     ${has(c.contact.phone) ? button(tel(c.contact.phone), 'Book a table', { cls: 'btn--light hero-btn' }) : ''}
   </section>`;

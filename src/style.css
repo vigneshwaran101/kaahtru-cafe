@@ -736,76 +736,6 @@ html.motion .hero-btn {
   }
 }
 
-/* The rotating badge at the bottom of the hero */
-.hero-badge {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(18px, 3.5vh, 36px);
-  display: grid;
-  place-items: center;
-  width: 118px;
-  height: 118px;
-  margin-left: -59px;
-  color: var(--cream);
-  text-decoration: none;
-}
-.hero-badge svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.hero-badge text {
-  fill: currentColor;
-  stroke: none;
-  font-family: var(--display);
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-}
-html.motion .hero-badge svg {
-  animation: spin 16s linear infinite;
-}
-.hero-badge-in {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--pine);
-  transition: transform 0.5s var(--ease);
-}
-.hero-badge-in svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 2.4;
-}
-html.motion .hero-badge-in svg {
-  animation: nudge 1.8s var(--ease) infinite;
-}
-.hero-badge:hover .hero-badge-in {
-  transform: scale(1.12);
-}
-html.motion .hero-badge {
-  animation: fade-up 1s var(--ease) calc(var(--start) + 1.1s) both;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes nudge {
-  50% {
-    transform: translateY(4px);
-  }
-}
-@media (max-width: 700px) {
-  .hero-badge {
-    display: none;
-  }
-}
-
 /* ── Shared section layout ─────────────────────────────────────── */
 .section {
   padding: clamp(80px, 9vw, 140px) var(--pad);
@@ -1693,12 +1623,12 @@ html.motion .doodle .s3 {
   list-style: none;
 }
 .chips li {
-  padding: 8px 16px;
-  border: 1.5px solid var(--line);
+  padding: 9px 18px;
   border-radius: 999px;
+  background: var(--pine);
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--pine);
+  color: var(--cream);
 }
 @media (max-width: 899px) {
   .bento {

@@ -130,7 +130,7 @@ export const content = {
   },
 
   // Small facts from the Google listing.
-  goodToKnow: ['Dine-in and takeaway', 'Free parking', 'Cards and Google Pay', 'Dogs welcome', 'Live music', '₹200–400 for one'],
+  goodToKnow: ['Dine-in and takeaway', 'Free parking', 'Restroom', 'Cards and Google Pay', 'Dogs welcome', 'Live music', '₹200–400 for one'],
 
   contact: {
     phone: '+91 94891 42799',
