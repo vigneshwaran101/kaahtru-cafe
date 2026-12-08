@@ -1,9 +1,17 @@
 # Kaahtru cafe site: notes for Claude
 
 - All text lives in `src/content.js`. Never hard-code copy in `render.js` or `index.html`.
-- Never invent facts (hours, prices, address, phone, dishes). Unknown = `null`, which renders a dashed "To be added" box.
-- The page is rendered at build time by the plugin in `vite.config.js` (no client JS). Keep it that way unless a feature truly needs JS.
-- Photos: `public/img/<name>-{480,768,1200}.webp`. Originals go in `assets/` (git-ignored). The counter QR code in the cafe photo must stay blurred.
+- Never invent facts (hours, prices, address, phone, dishes, reviews). Unknown = `null` or left out, and that part of the page is simply not shown. Facts so far come from the cafe's Google Maps listing, its Instagram (@kaahtru_cafe) and its own posters.
+- Layout and feel follow houseofbrew.framer.website (owner's reference): full-photo hero with centred words, a photo stack that fans out around the story, a menu grid, big words held still while photos fly past, a sliding strip, a bento visit grid, outlined review cards, a full-photo call to action and a colour footer with the giant name. Kaahtru's own words, photos and colours (warm paper, pine green, gold, logo teal).
+- Fonts (self-hosted in `public/fonts/`, copied from the @fontsource packages): Londrina Solid 400/900 for headings, Londrina Shadow for the giant footer name, Gaegu 700 for handwritten notes, Instrument Sans for reading text. Headings size themselves from their longest line (`--n` in `render.js`, `--em` in the CSS), so short lines go big and long ones fit.
+- The page is rendered at build time by the plugin in `vite.config.js`, so every word and photo is in the HTML. `src/main.js` only adds motion (GSAP + ScrollTrigger + Lenis), the reel player and the live "Open now" label. The page must still read fully with JavaScript off and with reduced motion.
+- Motion: pinned scenes use CSS `position: sticky`, not GSAP pinning, so phones stay steady. `html.motion` (set in the `<head>` script) switches on the tall scroll scenes. Keep scroll animation to `transform` and `opacity` only: no masks, filters or backdrop blur on moving things (they made the site lag). Hover zooms use the CSS `scale` property so they never fight GSAP's `transform`.
+- "Stay a little longer": each flying photo carries its own outline copy of the words, moved the opposite way so it lines up. That's how the words show as an outline on top of a photo.
+- Photos: originals in `assets/` (git-ignored). `npm run images` (scripts/images.mjs) makes `public/img/<name>-<width>.webp` plus `src/images.json` with sizes and tiny blurred previews. Refer to photos by name in `content.js`; `focus` picks which part of a photo to keep.
+- Don't use photos where guests' faces can be recognised, especially children. The counter QR code must stay blurred in any cafe photo that shows it.
+- Logo: `scripts/logo.mjs` lifts it from the menu poster until the owners send the real file.
+- Instagram reels load Instagram's player only when tapped; only reels with `playsHere: true` play on the site (Instagram blocks the others). The Google map (place `cid` embed, no key) loads lazily as it nears the screen. Review quotes are 5-star Google reviews, checked on the listing; each card shows the Google "G" and links to the reviews.
+- Slow connections: the opening curtain is skipped on 2G/3G or data saver; lazy photos are low priority so the hero photo comes first; phones get a lighter hero file.
 - Hosting: GitHub Pages, published by `.github/workflows/deploy.yml` on every push to `main`. Domain `kaahtrucafe.online` is registered at Hostinger and only its DNS points here; nothing is hosted at Hostinger.
 - `searchVisible: false` in `content.js` keeps the site out of search engines until launch.
 - This repo is public: keep personal details, emails and private notes out of it.
